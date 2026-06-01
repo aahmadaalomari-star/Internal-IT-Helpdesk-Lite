@@ -1,0 +1,406 @@
+﻿@*
+    Internal IT Helpdesk - Shared Layout
+    Navbar styled to match the official Amman Municipality site:
+    white top row with the logo, burgundy bottom row with links
+    separated by vertical pipes.
+*@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="utf-8" />
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0" />
+
+    <title>
+        @ViewData["Title"] - Internal IT Helpdesk
+    </title>
+
+    <link rel="stylesheet"
+          href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+
+    <link rel="stylesheet"
+          href="~/css/site.css"
+          asp-append-version="true" />
+
+    <link rel="stylesheet"
+          href="~/Internal_IT_Helpdesk_Lite.styles.css"
+          asp-append-version="true" />
+
+    <style>
+        /* =========================================================
+                   Amman Municipality – palette (from the official site)
+                   ========================================================= */
+        :root {
+            --gam-burgundy: #6b1d2c; /* main nav bar */
+            --gam-burgundy-dark: #4f1420; /* hover / active */
+            --gam-burgundy-light: #8a2638;
+            --gam-bg: #f5f5f5;
+            --gam-text: #2b2b2b;
+            --gam-border: #e0e0e0;
+        }
+
+        body.bg-light {
+            background-color: var(--gam-bg) !important;
+            color: var(--gam-text);
+            font-family: 'Segoe UI', Tahoma, system-ui, sans-serif;
+        }
+
+        /* =========================================================
+                   ROW 1 — White header strip with the logo
+                   ========================================================= */
+        .gam-top {
+            background: #ffffff;
+            padding: 0.75rem 0;
+            border-bottom: 1px solid var(--gam-border);
+        }
+
+            .gam-top .container {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+            }
+
+            .gam-top .gam-brand {
+                display: flex;
+                align-items: center;
+                gap: 0.75rem;
+                text-decoration: none;
+                color: var(--gam-burgundy);
+                font-weight: 700;
+                font-size: 1.3rem;
+            }
+
+                .gam-top .gam-brand:hover {
+                    color: var(--gam-burgundy-dark);
+                }
+
+            .gam-top .gam-logo {
+                height: 70px;
+                width: auto;
+            }
+
+        /* =========================================================
+                   ROW 2 — Burgundy nav bar with pipe-separated links
+                   ========================================================= */
+        .navbar.bg-dark {
+            background-color: var(--gam-burgundy) !important;
+            padding: 0 !important;
+            min-height: 50px;
+        }
+
+            .navbar.bg-dark .container {
+                padding-left: 0;
+                padding-right: 0;
+            }
+
+        /* Mobile toggler tweaks for the burgundy bar */
+        .navbar-dark .navbar-toggler {
+            margin: 0.5rem 1rem;
+            border-color: rgba(255, 255, 255, 0.4);
+        }
+
+        /* The nav list itself — pipes between items via borders */
+        .navbar-dark .navbar-nav {
+            width: 100%;
+            justify-content: flex-end;
+            flex-direction: row;
+            flex-wrap: wrap;
+        }
+
+            .navbar-dark .navbar-nav .nav-item {
+                display: flex;
+                align-items: stretch;
+                border-left: 1px solid rgba(255, 255, 255, 0.25);
+            }
+
+                /* First visible item won't show a divider on its left */
+                .navbar-dark .navbar-nav .nav-item:last-child {
+                    border-right: 1px solid rgba(255, 255, 255, 0.25);
+                }
+
+            .navbar-dark .navbar-nav .nav-link {
+                color: #ffffff !important;
+                font-weight: 500;
+                font-size: 0.95rem;
+                padding: 0.85rem 1.4rem !important;
+                display: flex;
+                align-items: center;
+                transition: background-color 0.15s ease;
+            }
+
+                .navbar-dark .navbar-nav .nav-link:hover,
+                .navbar-dark .navbar-nav .nav-link.active {
+                    background-color: var(--gam-burgundy-dark);
+                    color: #ffffff !important;
+                }
+
+            /* Auth buttons inside the burgundy bar should match the flat style */
+            .navbar-dark .navbar-nav .nav-item .btn {
+                border-radius: 0;
+                border: none !important;
+                padding: 0.85rem 1.4rem !important;
+                font-size: 0.95rem;
+                font-weight: 500;
+                height: 100%;
+            }
+
+            .navbar-dark .navbar-nav .nav-item .btn-danger {
+                background-color: transparent;
+                color: #fff;
+            }
+
+                .navbar-dark .navbar-nav .nav-item .btn-danger:hover {
+                    background-color: var(--gam-burgundy-dark);
+                }
+
+            .navbar-dark .navbar-nav .nav-item .btn-primary {
+                background-color: rgba(255, 255, 255, 0.15);
+                color: #fff;
+            }
+
+                .navbar-dark .navbar-nav .nav-item .btn-primary:hover {
+                    background-color: var(--gam-burgundy-dark);
+                }
+
+            /* Remove ms-2 spacing on auth items — pipes handle separation */
+            .navbar-dark .navbar-nav .nav-item.ms-2 {
+                margin-left: 0 !important;
+            }
+
+        /* =========================================================
+                   Content area — buttons, cards, forms (subtle theming)
+                   ========================================================= */
+        .btn-primary {
+            background-color: var(--gam-burgundy);
+            border-color: var(--gam-burgundy);
+            font-weight: 500;
+        }
+
+            .btn-primary:hover,
+            .btn-primary:focus {
+                background-color: var(--gam-burgundy-dark);
+                border-color: var(--gam-burgundy-dark);
+                box-shadow: 0 0 0 0.2rem rgba(107, 29, 44, 0.25);
+            }
+
+        .btn-danger {
+            background-color: #b94545;
+            border-color: #b94545;
+            font-weight: 500;
+        }
+
+            .btn-danger:hover,
+            .btn-danger:focus {
+                background-color: #963838;
+                border-color: #963838;
+            }
+
+        .card {
+            border: 1px solid var(--gam-border);
+            border-radius: 4px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+        }
+
+        .card-header {
+            background-color: #f9eef0;
+            color: var(--gam-burgundy);
+            border-bottom: 1px solid var(--gam-border);
+            font-weight: 600;
+        }
+
+        .form-control:focus {
+            border-color: var(--gam-burgundy);
+            box-shadow: 0 0 0 0.2rem rgba(107, 29, 44, 0.15);
+        }
+
+        a {
+            color: var(--gam-burgundy);
+        }
+
+            a:hover {
+                color: var(--gam-burgundy-dark);
+            }
+
+        /* =========================================================
+                   Footer
+                   ========================================================= */
+        footer.footer {
+            background-color: var(--gam-burgundy-dark) !important;
+            color: rgba(255, 255, 255, 0.8) !important;
+            border-top: none !important;
+            margin-top: 4rem !important;
+            padding: 1.25rem 0 !important;
+        }
+
+            footer.footer .container {
+                font-size: 0.9rem;
+            }
+
+        /* =========================================================
+                   Mobile — stack pipes vertically (remove side borders)
+                   ========================================================= */
+        @@media (max-width: 991.98px) {
+            .navbar-dark .navbar-nav .nav-item {
+                border-left: none;
+                border-right: none !important;
+                border-top: 1px solid rgba(255, 255, 255, 0.15);
+            }
+
+            .gam-top .gam-logo {
+                height: 55px;
+            }
+        }
+    </style>
+
+</head>
+
+<body class="bg-light">
+
+    <!-- =========================================================
+         ROW 1 — White header with logo
+         ========================================================= -->
+    <div class="gam-top">
+        <div class="container">
+
+            <a class="gam-brand"
+               asp-controller="Ticket"
+               asp-action="Index">
+                IT Helpdesk
+            </a>
+
+            <a href="https://www.ammancity.gov.jo/" target="_blank">
+                <img src="~/img/Ammanlogo.png"
+                     alt="Logo"
+                     class="gam-logo" />
+            </a>
+
+        </div>
+    </div>
+
+    <!-- =========================================================
+         ROW 2 — Burgundy navbar with pipe-separated links
+         ========================================================= -->
+    <header>
+
+        <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+
+            <div class="container">
+
+                <button class="navbar-toggler"
+                        type="button"
+                        data-bs-toggle="collapse"
+                        data-bs-target="#navbarContent">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse"
+                     id="navbarContent">
+
+                    <ul class="navbar-nav ms-auto">
+
+                        @if (User.Identity.IsAuthenticated)
+                        {
+                            @if (User.IsInRole("Admin"))
+                            {
+                                <li class="nav-item">
+                                    <a class="nav-link" href="/Admin/Admin">
+                                        Dashboard
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link" href="/Admin/Admin/Tickets">
+                                        Manage Tickets
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link" href="/Admin/User">
+                                        Users
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link" href="/Admin/Role">
+                                        Roles
+                                    </a>
+                                </li>
+                            }
+                            else
+                            {
+                                <li class="nav-item">
+                                    <a class="nav-link"
+                                       asp-action="index"
+                                       asp-controller="Ticket">
+                                        My Tickets
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link" href="/Ticket/Create">
+                                        Create Ticket
+                                    </a>
+                                </li>
+                            }
+
+                            <li class="nav-item">
+                                <a class="nav-link" href="/Account/Logout">
+                                    Logout
+                                </a>
+                            </li>
+                        }
+                        else
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link" href="/Account/Login">
+                                    Login
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="/Account/Register">
+                                    Register
+                                </a>
+                            </li>
+                        }
+
+                    </ul>
+
+                </div>
+
+            </div>
+
+        </nav>
+
+    </header>
+
+    <!-- Main Content -->
+    <div class="container mt-4">
+
+        <main role="main">
+
+            @RenderBody()
+
+        </main>
+
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer text-muted py-3">
+
+        <div class="container text-center">
+
+            &copy; 2026 - Internal IT Helpdesk &nbsp;·&nbsp; Amman
+
+        </div>
+
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+
+</body>
+
+</html>

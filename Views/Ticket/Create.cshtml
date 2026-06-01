@@ -1,0 +1,176 @@
+﻿@model Internal_IT_Helpdesk_Lite.Models.Ticket
+@{
+    ViewData["Title"] = "Create Ticket";
+}
+
+<style>
+    .form-wrapper {
+        display: flex;
+        justify-content: center;
+        padding: 2rem 0;
+    }
+
+    .form-card {
+        width: 100%;
+        max-width: 720px;
+        background: #ffffff;
+        border: 1px solid #e0e0e0;
+        border-top: 4px solid #6b1d2c;
+        border-radius: 4px;
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+        padding: 2rem 2.25rem;
+    }
+
+        .form-card .form-header {
+            border-bottom: 1px solid #efefef;
+            padding-bottom: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .form-card h2 {
+            color: #6b1d2c;
+            font-weight: 700;
+            font-size: 1.6rem;
+            margin: 0 0 0.25rem;
+        }
+
+        .form-card .form-sub {
+            color: #6b7975;
+            font-size: 0.9rem;
+            margin: 0;
+        }
+
+        .form-card .form-label {
+            font-weight: 500;
+            color: #2b2b2b;
+            margin-bottom: 0.35rem;
+        }
+
+            .form-card .form-label .required {
+                color: #6b1d2c;
+                margin-inline-start: 2px;
+            }
+
+        .form-card .form-control:focus,
+        .form-card .form-select:focus {
+            border-color: #6b1d2c;
+            box-shadow: 0 0 0 0.2rem rgba(107, 29, 44, 0.15);
+        }
+
+        .form-card .btn-submit {
+            background-color: #6b1d2c;
+            border-color: #6b1d2c;
+            color: #fff;
+            font-weight: 500;
+            padding: 0.55rem 1.5rem;
+            border-radius: 4px;
+            transition: background-color 0.15s ease;
+        }
+
+            .form-card .btn-submit:hover,
+            .form-card .btn-submit:focus {
+                background-color: #4f1420;
+                border-color: #4f1420;
+                color: #fff;
+                box-shadow: 0 0 0 0.2rem rgba(107, 29, 44, 0.25);
+            }
+
+        .form-card .btn-cancel {
+            background-color: transparent;
+            border: 1px solid #c4c4c4;
+            color: #555;
+            font-weight: 500;
+            padding: 0.55rem 1.25rem;
+            border-radius: 4px;
+            text-decoration: none;
+            transition: all 0.15s ease;
+        }
+
+            .form-card .btn-cancel:hover {
+                background-color: #f2f2f2;
+                color: #2b2b2b;
+            }
+
+        .form-card .form-actions {
+            display: flex;
+            gap: 0.6rem;
+            justify-content: flex-end;
+            margin-top: 1.5rem;
+            padding-top: 1.25rem;
+            border-top: 1px solid #efefef;
+        }
+</style>
+
+<div class="form-wrapper">
+    <div class="form-card">
+
+        <div class="form-header">
+            <h2>Create Ticket</h2>
+            <p class="form-sub">Fill in the details below and our IT team will get back to you shortly.</p>
+        </div>
+
+        <div asp-validation-summary="All"
+             class="text-danger mb-3">
+        </div>
+
+        <form asp-action="Create" method="post">
+
+            <div class="mb-3">
+                <label class="form-label" asp-for="Title">
+                    Title <span class="required">*</span>
+                </label>
+                <input asp-for="Title"
+                       class="form-control"
+                       placeholder="Brief summary of the issue" />
+                <span asp-validation-for="Title" class="text-danger small"></span>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label" asp-for="Description">
+                    Description <span class="required">*</span>
+                </label>
+                <textarea asp-for="Description"
+                          class="form-control"
+                          rows="5"
+                          placeholder="Describe the issue in detail — what happened, when, and any error messages..."></textarea>
+                <span asp-validation-for="Description" class="text-danger small"></span>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label class="form-label" asp-for="Priority">Priority</label>
+                    <select asp-for="Priority" class="form-select">
+                        <option value="Low">Low</option>
+                        <option value="Medium">Medium</option>
+                        <option value="High">High</option>
+                    </select>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label class="form-label" asp-for="CategoryId">Category</label>
+                    <select asp-for="CategoryId" class="form-select">
+                        @foreach (var item in ViewBag.Categories)
+                        {
+                            <option value="@item.Id">@item.Name</option>
+                        }
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-actions">
+                <a href="/Ticket" class="btn-cancel">Cancel</a>
+                <button type="submit" class="btn-submit">
+                    Submit Ticket
+                </button>
+            </div>
+
+        </form>
+
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

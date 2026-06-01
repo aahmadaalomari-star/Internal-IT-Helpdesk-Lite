@@ -1,0 +1,309 @@
+﻿@model List<Internal_IT_Helpdesk_Lite.Models.Ticket>
+@{
+    ViewData["Title"] = "My Tickets";
+}
+
+<style>
+    /* ---------- Page header ---------- */
+    .page-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+        padding-bottom: 1rem;
+        margin-bottom: 1.25rem;
+        border-bottom: 2px solid #6b1d2c;
+    }
+
+        .page-header h2 {
+            color: #6b1d2c;
+            font-weight: 700;
+            font-size: 1.5rem;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+            .page-header h2::before {
+                content: '';
+                display: inline-block;
+                width: 4px;
+                height: 22px;
+                background: #6b1d2c;
+                border-radius: 2px;
+            }
+
+    .btn-create {
+        background-color: #6b1d2c;
+        border: 1px solid #6b1d2c;
+        color: #fff;
+        font-weight: 500;
+        padding: 0.5rem 1.1rem;
+        border-radius: 4px;
+        text-decoration: none;
+        transition: background-color 0.15s ease;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+    }
+
+        .btn-create:hover,
+        .btn-create:focus {
+            background-color: #4f1420;
+            border-color: #4f1420;
+            color: #fff;
+        }
+
+    /* ---------- Table card ---------- */
+    .tickets-card {
+        background: #fff;
+        border: 1px solid #e0e0e0;
+        border-radius: 4px;
+        box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
+        overflow: hidden;
+    }
+
+    .tickets-table {
+        width: 100%;
+        margin: 0;
+        border-collapse: collapse;
+    }
+
+        .tickets-table thead th {
+            background-color: #6b1d2c;
+            color: #fff;
+            font-weight: 600;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            padding: 0.85rem 1rem;
+            border: none;
+        }
+
+        .tickets-table tbody td {
+            padding: 0.85rem 1rem;
+            border-top: 1px solid #efefef;
+            font-size: 0.93rem;
+            color: #2b2b2b;
+            vertical-align: middle;
+        }
+
+        .tickets-table tbody tr:hover {
+            background-color: #faf7f8;
+        }
+
+        .tickets-table .ticket-title {
+            font-weight: 500;
+            color: #2b2b2b;
+        }
+
+    /* ---------- Badges (match Details page) ---------- */
+    .gam-badge {
+        display: inline-block;
+        font-size: 0.75rem;
+        font-weight: 600;
+        padding: 0.3rem 0.65rem;
+        border-radius: 20px;
+        line-height: 1;
+        letter-spacing: 0.3px;
+    }
+
+    .badge-high {
+        background: #fde2e4;
+        color: #a02334;
+    }
+
+    .badge-medium {
+        background: #fff3cd;
+        color: #856404;
+    }
+
+    .badge-low {
+        background: #d1f0d7;
+        color: #2c6e34;
+    }
+
+    .badge-pending {
+        background: #fff3cd;
+        color: #856404;
+    }
+
+    .badge-resolved {
+        background: #d1f0d7;
+        color: #2c6e34;
+    }
+
+    .badge-other {
+        background: #d9ecf7;
+        color: #1f6394;
+    }
+
+    /* ---------- Action button ---------- */
+    .btn-view {
+        background: transparent;
+        border: 1px solid #6b1d2c;
+        color: #6b1d2c;
+        font-weight: 500;
+        font-size: 0.82rem;
+        padding: 0.3rem 0.85rem;
+        border-radius: 4px;
+        text-decoration: none;
+        transition: all 0.15s ease;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.3rem;
+    }
+
+        .btn-view:hover {
+            background: #6b1d2c;
+            color: #fff;
+        }
+
+    /* ---------- Empty state ---------- */
+    .empty-state {
+        padding: 3rem 1.5rem;
+        text-align: center;
+        color: #6b7975;
+    }
+
+        .empty-state .icon {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            opacity: 0.4;
+        }
+
+        .empty-state h5 {
+            color: #2b2b2b;
+            font-weight: 600;
+            margin-bottom: 0.4rem;
+        }
+
+        .empty-state p {
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+        }
+
+    /* ---------- Mobile: stack the table as cards ---------- */
+    @@media (max-width: 768px) {
+        .tickets-table thead {
+            display: none;
+        }
+
+        .tickets-table tbody tr {
+            display: block;
+            padding: 0.75rem 1rem;
+            border-top: 1px solid #efefef;
+        }
+
+        .tickets-table tbody td {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.4rem 0;
+            border: none;
+        }
+
+            .tickets-table tbody td::before {
+                content: attr(data-label);
+                font-weight: 600;
+                color: #6b7975;
+                font-size: 0.8rem;
+                text-transform: uppercase;
+            }
+    }
+</style>
+
+<!-- Page header -->
+<div class="page-header">
+    <h2>My Tickets</h2>
+    <a asp-action="Create" class="btn-create">
+        + Create Ticket
+    </a>
+</div>
+
+<!-- Tickets table -->
+<div class="tickets-card">
+
+    @if (Model == null || !Model.Any())
+    {
+        <div class="empty-state">
+            <div class="icon">📋</div>
+            <h5>No tickets yet</h5>
+            <p>You haven't submitted any tickets. Create one to get started.</p>
+            <a asp-action="Create" class="btn-create">+ Create Your First Ticket</a>
+        </div>
+    }
+    else
+    {
+        <table class="tickets-table">
+            <thead>
+                <tr>
+                    <th>Title</th>
+                    <th>Priority</th>
+                    <th>Status</th>
+                    <th>Category</th>
+                    <th>Created At</th>
+                    <th style="text-align:center;">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td data-label="Title" class="ticket-title">@item.Title</td>
+
+                        <td data-label="Priority">
+                            @if (item.Priority == "High")
+                            {
+                                <span class="gam-badge badge-high">High</span>
+                            }
+                            else if (item.Priority == "Medium")
+                            {
+                                <span class="gam-badge badge-medium">Medium</span>
+                            }
+                            else
+                            {
+                                <span class="gam-badge badge-low">Low</span>
+                            }
+                        </td>
+
+                        <td data-label="Status">
+                            @if (item.Status == "Pending")
+                            {
+                                <span class="gam-badge badge-pending">Pending</span>
+                            }
+                            else if (item.Status == "Resolved")
+                            {
+                                <span class="gam-badge badge-resolved">Resolved</span>
+                            }
+                            else
+                            {
+                                <span class="gam-badge badge-other">@item.Status</span>
+                            }
+                        </td>
+
+                        <td data-label="Category">@item.Category.Name</td>
+
+                        <td data-label="Created At">@item.CreatedAt.ToString("dd MMM yyyy")</td>
+
+                        <td data-label="Actions" style="text-align:center;">
+                            <a asp-action="Details"
+                               asp-route-id="@item.Id"
+                               class="btn-view">
+                                View
+                            </a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

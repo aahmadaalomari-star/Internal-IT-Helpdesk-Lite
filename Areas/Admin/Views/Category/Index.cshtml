@@ -1,0 +1,281 @@
+﻿@model List<Internal_IT_Helpdesk_Lite.Models.Category>
+@{
+    ViewData["Title"] = "Categories";
+    Layout = "_AdminLayout";
+}
+
+<style>
+    /* ---------- Page header ---------- */
+    .page-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+        padding-bottom: 1rem;
+        margin-bottom: 1.25rem;
+        border-bottom: 2px solid #6b1d2c;
+    }
+
+        .page-header h2 {
+            color: #6b1d2c;
+            font-weight: 700;
+            font-size: 1.5rem;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+            .page-header h2::before {
+                content: '';
+                display: inline-block;
+                width: 4px;
+                height: 22px;
+                background: #6b1d2c;
+                border-radius: 2px;
+            }
+
+    .btn-create {
+        background-color: #6b1d2c;
+        border: 1px solid #6b1d2c;
+        color: #fff;
+        font-weight: 500;
+        padding: 0.5rem 1.1rem;
+        border-radius: 4px;
+        transition: background-color 0.15s ease;
+    }
+
+        .btn-create:hover {
+            background-color: #4f1420;
+            border-color: #4f1420;
+            color: #fff;
+        }
+
+    /* ---------- Table ---------- */
+    .data-card {
+        background: #fff;
+        border: 1px solid #e0e0e0;
+        border-radius: 4px;
+        box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
+        overflow: hidden;
+    }
+
+    .data-table {
+        width: 100%;
+        margin: 0;
+        border-collapse: collapse;
+    }
+
+        .data-table thead th {
+            background-color: #6b1d2c;
+            color: #fff;
+            font-weight: 600;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            padding: 0.85rem 1rem;
+            border: none;
+        }
+
+        .data-table tbody td {
+            padding: 0.85rem 1rem;
+            border-top: 1px solid #efefef;
+            font-size: 0.93rem;
+            color: #2b2b2b;
+            vertical-align: middle;
+        }
+
+        .data-table tbody tr:hover {
+            background-color: #faf7f8;
+        }
+
+    /* ---------- Action button ---------- */
+    .btn-delete {
+        background: transparent;
+        border: 1px solid #b94545;
+        color: #b94545;
+        font-weight: 500;
+        font-size: 0.82rem;
+        padding: 0.3rem 0.85rem;
+        border-radius: 4px;
+        text-decoration: none;
+        transition: all 0.15s ease;
+    }
+
+        .btn-delete:hover {
+            background: #b94545;
+            color: #fff;
+        }
+
+    /* ---------- Empty state ---------- */
+    .empty-state {
+        padding: 2.5rem 1.5rem;
+        text-align: center;
+        color: #6b7975;
+    }
+
+        .empty-state h5 {
+            color: #2b2b2b;
+            font-weight: 600;
+            margin-bottom: 0.4rem;
+        }
+
+        .empty-state p {
+            margin: 0;
+            font-size: 0.9rem;
+        }
+
+    /* ---------- Modal styling ---------- */
+    .modal-content {
+        border: none;
+        border-top: 4px solid #6b1d2c;
+        border-radius: 4px;
+    }
+
+    .modal-header {
+        border-bottom: 1px solid #efefef;
+        padding: 1rem 1.25rem;
+    }
+
+        .modal-header .modal-title {
+            color: #6b1d2c;
+            font-weight: 700;
+            font-size: 1.15rem;
+        }
+
+    .modal-body {
+        padding: 1.25rem;
+    }
+
+        .modal-body .form-control:focus {
+            border-color: #6b1d2c;
+            box-shadow: 0 0 0 0.2rem rgba(107, 29, 44, 0.15);
+        }
+
+    .modal-footer {
+        border-top: 1px solid #efefef;
+        padding: 0.85rem 1.25rem;
+    }
+
+        .modal-footer .btn-save {
+            background-color: #6b1d2c;
+            border: 1px solid #6b1d2c;
+            color: #fff;
+            font-weight: 500;
+            padding: 0.45rem 1.1rem;
+            border-radius: 4px;
+        }
+
+            .modal-footer .btn-save:hover {
+                background-color: #4f1420;
+                border-color: #4f1420;
+                color: #fff;
+            }
+
+        .modal-footer .btn-cancel {
+            background: transparent;
+            border: 1px solid #c4c4c4;
+            color: #555;
+            font-weight: 500;
+            padding: 0.45rem 1.1rem;
+            border-radius: 4px;
+        }
+
+            .modal-footer .btn-cancel:hover {
+                background-color: #f2f2f2;
+                color: #2b2b2b;
+            }
+</style>
+
+<!-- Page header -->
+<div class="page-header">
+    <h2>Categories</h2>
+    <button type="button"
+            class="btn-create"
+            data-bs-toggle="modal"
+            data-bs-target="#createCategoryModal">
+        + Create Category
+    </button>
+</div>
+
+<!-- Categories table -->
+<div class="data-card">
+
+    @if (Model == null || !Model.Any())
+    {
+        <div class="empty-state">
+            <h5>No categories yet</h5>
+            <p>Click "Create Category" to add your first category.</p>
+        </div>
+    }
+    else
+    {
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th width="120" style="text-align:center;">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@item.Name</td>
+                        <td style="text-align:center;">
+                            <a href="/Admin/Category/Delete/@item.Id"
+                               class="btn-delete"
+                               onclick="return confirm('Delete this category?')">
+                                Delete
+                            </a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+
+</div>
+
+<!-- Create Category Modal -->
+<div class="modal fade"
+     id="createCategoryModal"
+     aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <h5 class="modal-title">Create Category</h5>
+                <button type="button"
+                        class="btn-close"
+                        data-bs-dismiss="modal">
+                </button>
+            </div>
+
+            <form method="post" action="/Admin/Category/Create">
+                @Html.AntiForgeryToken()
+
+                <div class="modal-body">
+                    <label class="form-label" for="categoryName">Category Name</label>
+                    <input type="text"
+                           id="categoryName"
+                           name="name"
+                           class="form-control"
+                           placeholder="e.g. Hardware, Software, Network..."
+                           required />
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn-cancel" data-bs-dismiss="modal">
+                        Close
+                    </button>
+                    <button type="submit" class="btn-save">
+                        Save
+                    </button>
+                </div>
+            </form>
+
+        </div>
+    </div>
+</div>

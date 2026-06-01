@@ -1,0 +1,274 @@
+﻿@model Internal_IT_Helpdesk_Lite.Models.Ticket
+@{
+    ViewData["Title"] = "Ticket Details";
+
+    // Helper: badge class per Priority
+    string priorityClass = Model.Priority switch
+    {
+        "High" => "badge-high",
+        "Medium" => "badge-medium",
+        "Low" => "badge-low",
+        _ => "badge-low"
+    };
+
+    // Helper: badge class per Status
+    string statusClass = (Model.Status ?? "").ToLower() switch
+    {
+        "open" => "badge-open",
+        "in progress" => "badge-progress",
+        "resolved" => "badge-resolved",
+        "closed" => "badge-closed",
+        _ => "badge-open"
+    };
+}
+
+<style>
+    .detail-wrapper {
+        display: flex;
+        justify-content: center;
+        padding: 2rem 0;
+    }
+
+    .detail-card {
+        width: 100%;
+        max-width: 820px;
+        background: #ffffff;
+        border: 1px solid #e0e0e0;
+        border-top: 4px solid #6b1d2c;
+        border-radius: 4px;
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+        padding: 2rem 2.25rem;
+    }
+
+        .detail-card .detail-header {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 1rem;
+            flex-wrap: wrap;
+            padding-bottom: 1.1rem;
+            margin-bottom: 1.25rem;
+            border-bottom: 1px solid #efefef;
+        }
+
+            .detail-card .detail-header .title-group h2 {
+                color: #6b1d2c;
+                font-weight: 700;
+                font-size: 1.55rem;
+                margin: 0 0 0.35rem;
+            }
+
+            .detail-card .detail-header .title-group .ticket-title {
+                font-size: 1.05rem;
+                color: #2b2b2b;
+                font-weight: 500;
+                margin: 0;
+            }
+
+        .detail-card .badges {
+            display: flex;
+            gap: 0.4rem;
+            flex-wrap: wrap;
+        }
+
+    /* ---------- Badges ---------- */
+    .gam-badge {
+        display: inline-block;
+        font-size: 0.78rem;
+        font-weight: 600;
+        padding: 0.35rem 0.7rem;
+        border-radius: 20px;
+        line-height: 1;
+        letter-spacing: 0.3px;
+    }
+
+    .badge-high {
+        background: #fde2e4;
+        color: #a02334;
+    }
+
+    .badge-medium {
+        background: #fff3cd;
+        color: #856404;
+    }
+
+    .badge-low {
+        background: #d1f0d7;
+        color: #2c6e34;
+    }
+
+    .badge-open {
+        background: #d9ecf7;
+        color: #1f6394;
+    }
+
+    .badge-progress {
+        background: #ffe5cc;
+        color: #a14e0e;
+    }
+
+    .badge-resolved {
+        background: #d1f0d7;
+        color: #2c6e34;
+    }
+
+    .badge-closed {
+        background: #e2e3e5;
+        color: #555;
+    }
+
+    /* ---------- Info grid ---------- */
+    .detail-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1rem 1.5rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .detail-item {
+        display: flex;
+        flex-direction: column;
+        gap: 0.2rem;
+    }
+
+        .detail-item .label {
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: #6b7975;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .detail-item .value {
+            font-size: 0.95rem;
+            color: #2b2b2b;
+        }
+
+    /* ---------- Sections (Description, Notes) ---------- */
+    .detail-section {
+        background: #faf7f8;
+        border-inline-start: 3px solid #6b1d2c;
+        padding: 0.9rem 1.1rem;
+        border-radius: 4px;
+        margin-bottom: 1.1rem;
+    }
+
+        .detail-section .label {
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: #6b1d2c;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 0.4rem;
+        }
+
+        .detail-section .content {
+            color: #2b2b2b;
+            line-height: 1.6;
+            white-space: pre-wrap;
+        }
+
+        .detail-section.empty .content {
+            color: #999;
+            font-style: italic;
+        }
+
+    /* ---------- Footer actions ---------- */
+    .detail-actions {
+        margin-top: 1.5rem;
+        padding-top: 1.25rem;
+        border-top: 1px solid #efefef;
+        display: flex;
+        gap: 0.6rem;
+    }
+
+    .btn-back {
+        background: transparent;
+        border: 1px solid #c4c4c4;
+        color: #555;
+        font-weight: 500;
+        padding: 0.5rem 1.25rem;
+        border-radius: 4px;
+        text-decoration: none;
+        transition: all 0.15s ease;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+    }
+
+        .btn-back:hover {
+            background: #f2f2f2;
+            color: #2b2b2b;
+        }
+
+    @@media (max-width: 576px) {
+        .detail-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .detail-card {
+            padding: 1.5rem 1.25rem;
+        }
+    }
+</style>
+
+<div class="detail-wrapper">
+    <div class="detail-card">
+
+        <!-- Header: title + status/priority badges -->
+        <div class="detail-header">
+            <div class="title-group">
+                <h2>Ticket Details</h2>
+                <p class="ticket-title">@Model.Title</p>
+            </div>
+            <div class="badges">
+                <span class="gam-badge @priorityClass">@Model.Priority Priority</span>
+                <span class="gam-badge @statusClass">@Model.Status</span>
+            </div>
+        </div>
+
+        <!-- Description -->
+        <div class="detail-section">
+            <div class="label">Description</div>
+            <div class="content">@Model.Description</div>
+        </div>
+
+        <!-- Metadata grid -->
+        <div class="detail-grid">
+            <div class="detail-item">
+                <span class="label">Category</span>
+                <span class="value">@Model.Category.Name</span>
+            </div>
+            <div class="detail-item">
+                <span class="label">Created By</span>
+                <span class="value">@Model.User.FullName</span>
+            </div>
+            <div class="detail-item">
+                <span class="label">Created At</span>
+                <span class="value">@Model.CreatedAt.ToString("dd MMM yyyy, HH:mm")</span>
+            </div>
+            <div class="detail-item">
+                <span class="label">Ticket ID</span>
+                <span class="value">#@Model.Id</span>
+            </div>
+        </div>
+
+        <!-- Technician Notes -->
+        <div class="detail-section @(string.IsNullOrEmpty(Model.TechnicianNotes) ? "empty" : "")">
+            <div class="label">Technician Notes</div>
+            <div class="content">
+                @(string.IsNullOrEmpty(Model.TechnicianNotes)
+                                ? "No notes yet — a technician will respond soon."
+                                : Model.TechnicianNotes)
+            </div>
+        </div>
+
+        <!-- Actions -->
+        <div class="detail-actions">
+            <a asp-action="Index" class="btn-back">
+                ← Back to Tickets
+            </a>
+        </div>
+
+    </div>
+</div>

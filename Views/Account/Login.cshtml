@@ -1,0 +1,158 @@
+﻿@model Internal_IT_Helpdesk_Lite.Models.LoginVM
+@{
+    ViewData["Title"] = "Login";
+}
+
+<style>
+    .auth-wrapper {
+        display: flex;
+        justify-content: center;
+        padding: 2.5rem 0;
+    }
+
+    .auth-card {
+        width: 100%;
+        max-width: 440px;
+        background: #ffffff;
+        border: 1px solid #e0e0e0;
+        border-top: 4px solid #6b1d2c; /* burgundy accent on top */
+        border-radius: 4px;
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+        padding: 2rem 2.25rem;
+    }
+
+        .auth-card h2 {
+            color: #6b1d2c;
+            font-weight: 700;
+            font-size: 1.6rem;
+            margin: 0 0 0.35rem;
+        }
+
+        .auth-card .auth-sub {
+            color: #6b7975;
+            font-size: 0.9rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .auth-card .form-label {
+            font-weight: 500;
+            color: #2b2b2b;
+            margin-bottom: 0.35rem;
+        }
+
+        .auth-card .btn-login {
+            background-color: #6b1d2c;
+            border-color: #6b1d2c;
+            color: #fff;
+            font-weight: 500;
+            padding: 0.6rem 1rem;
+            width: 100%;
+            border-radius: 4px;
+            transition: background-color 0.15s ease;
+        }
+
+            .auth-card .btn-login:hover,
+            .auth-card .btn-login:focus {
+                background-color: #4f1420;
+                border-color: #4f1420;
+                color: #fff;
+                box-shadow: 0 0 0 0.2rem rgba(107, 29, 44, 0.25);
+            }
+
+        .auth-card .auth-footer {
+            margin-top: 1.25rem;
+            text-align: center;
+            font-size: 0.9rem;
+            color: #6b7975;
+        }
+
+            .auth-card .auth-footer a {
+                color: #6b1d2c;
+                font-weight: 500;
+                text-decoration: none;
+            }
+
+                .auth-card .auth-footer a:hover {
+                    text-decoration: underline;
+                }
+</style>
+
+<div class="auth-wrapper">
+    <div class="auth-card">
+
+        <h2>Login</h2>
+        <p class="auth-sub">Welcome back — please sign in to your account.</p>
+
+        @if (!ViewData.ModelState.IsValid)
+        {
+            <div class="alert alert-danger alert-dismissible fade show"
+                 role="alert">
+                @foreach (var error in ViewData.ModelState.Values
+                            .SelectMany(v => v.Errors))
+                {
+                    <div>@error.ErrorMessage</div>
+                }
+                <button type="button"
+                        class="btn-close"
+                        data-bs-dismiss="alert">
+                </button>
+            </div>
+        }
+
+        <form asp-action="Login" method="post">
+
+            <div asp-validation-summary="All"
+                 class="text-danger mb-3">
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Email"
+                       class="form-label"></label>
+                <input asp-for="Email"
+                       class="form-control"
+                       placeholder="name@example.com" />
+                <span asp-validation-for="Email"
+                      class="text-danger small"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Password"
+                       class="form-label"></label>
+                <input asp-for="Password"
+                       type="password"
+                       class="form-control"
+                       placeholder="••••••••" />
+                <span asp-validation-for="Password"
+                      class="text-danger small"></span>
+            </div>
+
+            <button type="submit" class="btn btn-login">
+                Login
+            </button>
+
+        </form>
+
+        <div class="auth-footer">
+            Don't have an account?
+            <a href="/Account/Register">Register here</a>
+        </div>
+
+    </div>
+</div>
+
+@section Scripts {
+    @if (TempData["Blocked"] != null)
+    {
+        <script>
+            Swal.fire({
+                icon: 'error',
+                title: 'Blocked',
+                text: '@TempData["Blocked"]',
+                confirmButtonColor: '#6b1d2c'
+            });
+        </script>
+    }
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

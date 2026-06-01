@@ -1,0 +1,174 @@
+﻿@using Microsoft.AspNetCore.Identity
+@model List<IdentityRole>
+@{
+    ViewData["Title"] = "Roles";
+    Layout = "_AdminLayout";
+}
+
+<style>
+    .page-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+        padding-bottom: 1rem;
+        margin-bottom: 1.25rem;
+        border-bottom: 2px solid #6b1d2c;
+    }
+
+        .page-header h2 {
+            color: #6b1d2c;
+            font-weight: 700;
+            font-size: 1.5rem;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+            .page-header h2::before {
+                content: '';
+                display: inline-block;
+                width: 4px;
+                height: 22px;
+                background: #6b1d2c;
+                border-radius: 2px;
+            }
+
+    .btn-create {
+        background-color: #6b1d2c;
+        border: 1px solid #6b1d2c;
+        color: #fff;
+        font-weight: 500;
+        padding: 0.5rem 1.1rem;
+        border-radius: 4px;
+        text-decoration: none;
+        transition: background-color 0.15s ease;
+    }
+
+        .btn-create:hover {
+            background-color: #4f1420;
+            border-color: #4f1420;
+            color: #fff;
+        }
+
+    .data-card {
+        background: #fff;
+        border: 1px solid #e0e0e0;
+        border-radius: 4px;
+        box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
+        overflow: hidden;
+    }
+
+    .data-table {
+        width: 100%;
+        margin: 0;
+        border-collapse: collapse;
+    }
+
+        .data-table thead th {
+            background-color: #6b1d2c;
+            color: #fff;
+            font-weight: 600;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            padding: 0.85rem 1rem;
+            border: none;
+        }
+
+        .data-table tbody td {
+            padding: 0.85rem 1rem;
+            border-top: 1px solid #efefef;
+            font-size: 0.93rem;
+            color: #2b2b2b;
+            vertical-align: middle;
+        }
+
+        .data-table tbody tr:hover {
+            background-color: #faf7f8;
+        }
+
+    .btn-delete {
+        background: transparent;
+        border: 1px solid #b94545;
+        color: #b94545;
+        font-weight: 500;
+        font-size: 0.82rem;
+        padding: 0.3rem 0.85rem;
+        border-radius: 4px;
+        text-decoration: none;
+        transition: all 0.15s ease;
+    }
+
+        .btn-delete:hover {
+            background: #b94545;
+            color: #fff;
+        }
+
+    .empty-state {
+        padding: 2.5rem 1.5rem;
+        text-align: center;
+        color: #6b7975;
+    }
+
+        .empty-state h5 {
+            color: #2b2b2b;
+            font-weight: 600;
+            margin-bottom: 0.4rem;
+        }
+
+        .empty-state p {
+            margin: 0;
+            font-size: 0.9rem;
+        }
+</style>
+
+<!-- Page header -->
+<div class="page-header">
+    <h2>Roles</h2>
+    <a asp-action="Create" class="btn-create">
+        + Create Role
+    </a>
+</div>
+
+<!-- Roles table -->
+<div class="data-card">
+
+    @if (Model == null || !Model.Any())
+    {
+        <div class="empty-state">
+            <h5>No roles yet</h5>
+            <p>Click "Create Role" to add your first role.</p>
+        </div>
+    }
+    else
+    {
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Role Name</th>
+                    <th width="120" style="text-align:center;">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var role in Model)
+                {
+                    <tr>
+                        <td>@role.Name</td>
+                        <td style="text-align:center;">
+                            <a asp-action="Delete"
+                               asp-route-id="@role.Id"
+                               class="btn-delete"
+                               onclick="return confirm('Delete this role?')">
+                                Delete
+                            </a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+
+</div>
